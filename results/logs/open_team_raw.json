@@ -1,0 +1,258 @@
+{
+  "HERO-MPC": [
+    {
+      "success_rate": 0.4375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 0.9971629138188187,
+      "completion_time": 21.49285714285714,
+      "travel_distance": 41.68040795405794,
+      "avg_compute_ms": 101.75109834720692,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.704235487319074,
+      "completion_time": 18.625,
+      "travel_distance": 36.23934185322658,
+      "avg_compute_ms": 95.16962276797534,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.4375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.5489720110194507,
+      "completion_time": 21.385714285714286,
+      "travel_distance": 43.31729063653087,
+      "avg_compute_ms": 91.51298667355957,
+      "active_agents": 16.0
+    }
+  ],
+  "w/o Roles": [
+    {
+      "success_rate": 0.25,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 0.8050098581027412,
+      "completion_time": 23.287499999999998,
+      "travel_distance": 42.54606232641615,
+      "avg_compute_ms": 101.17983000301238,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.125,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.4281783706512257,
+      "completion_time": 25.2,
+      "travel_distance": 42.45680362127966,
+      "avg_compute_ms": 107.48628777348333,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.4610603097855184,
+      "completion_time": 22.299999999999997,
+      "travel_distance": 44.28678732933844,
+      "avg_compute_ms": 89.63392943324935,
+      "active_agents": 16.0
+    }
+  ],
+  "w/o Adaptive Tube": [
+    {
+      "success_rate": 0.4375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.038693060610154,
+      "completion_time": 22.435714285714287,
+      "travel_distance": 43.27082652955246,
+      "avg_compute_ms": 96.77329222387117,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.5753901288449565,
+      "completion_time": 20.225,
+      "travel_distance": 40.45142726000942,
+      "avg_compute_ms": 96.44294109893963,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.3125,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.543583757615354,
+      "completion_time": 23.4,
+      "travel_distance": 43.602248507746054,
+      "avg_compute_ms": 113.4494044442868,
+      "active_agents": 16.0
+    }
+  ],
+  "GNN-MBRL-MPC": [
+    {
+      "success_rate": 0.375,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 0.26731070872475415,
+      "completion_time": 19.55,
+      "travel_distance": 40.849041695603,
+      "avg_compute_ms": 44.626784447528834,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.0625,
+      "collision_rate": 0.375,
+      "safety_compliance": 0.6875,
+      "min_clearance": -0.13235285640618377,
+      "completion_time": 21.599999999999998,
+      "travel_distance": 37.97002479327258,
+      "avg_compute_ms": 59.886354447290714,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.375,
+      "collision_rate": 0.125,
+      "safety_compliance": 0.875,
+      "min_clearance": -0.16213590344272832,
+      "completion_time": 19.299999999999997,
+      "travel_distance": 38.730378750743654,
+      "avg_compute_ms": 46.88954778248444,
+      "active_agents": 16.0
+    }
+  ],
+  "D-GCBF-PPO": [
+    {
+      "success_rate": 0.25,
+      "collision_rate": 0.3125,
+      "safety_compliance": 0.6875,
+      "min_clearance": -0.5280949144221465,
+      "completion_time": 20.7375,
+      "travel_distance": 31.256696338814592,
+      "avg_compute_ms": 0.9168533246136374,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.25,
+      "collision_rate": 0.1875,
+      "safety_compliance": 0.8125,
+      "min_clearance": -0.1095864616453035,
+      "completion_time": 22.125,
+      "travel_distance": 31.641592733617117,
+      "avg_compute_ms": 0.89311942897944,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.0,
+      "collision_rate": 0.375,
+      "safety_compliance": 0.625,
+      "min_clearance": -0.17986453526694324,
+      "completion_time": 27.0,
+      "travel_distance": 28.900068974246633,
+      "avg_compute_ms": 1.1611994472332299,
+      "active_agents": 16.0
+    }
+  ],
+  "GCBF+-MPC": [
+    {
+      "success_rate": 0.25,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 0.5737522476848076,
+      "completion_time": 18.8625,
+      "travel_distance": 35.6060481485749,
+      "avg_compute_ms": 0.9936116726344658,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.125,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 0.3608074200072757,
+      "completion_time": 17.325,
+      "travel_distance": 36.656301663559304,
+      "avg_compute_ms": 1.0537799939306245,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.25,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 0.4180067836236019,
+      "completion_time": 21.037499999999998,
+      "travel_distance": 35.45815114912912,
+      "avg_compute_ms": 1.1227877836467492,
+      "active_agents": 16.0
+    }
+  ],
+  "SCDMPC": [
+    {
+      "success_rate": 0.25,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.8396196786141736,
+      "completion_time": 22.537499999999998,
+      "travel_distance": 32.04447239117404,
+      "avg_compute_ms": 1.3529961217298276,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.125,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.3282736441805014,
+      "completion_time": 25.5,
+      "travel_distance": 31.635895778915675,
+      "avg_compute_ms": 1.3932466700983546,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.125,
+      "collision_rate": 0.0,
+      "safety_compliance": 1.0,
+      "min_clearance": 1.2156697887005188,
+      "completion_time": 23.474999999999998,
+      "travel_distance": 32.41480501206193,
+      "avg_compute_ms": 1.3993000133066542,
+      "active_agents": 16.0
+    }
+  ],
+  "Linear MPC": [
+    {
+      "success_rate": 0.0,
+      "collision_rate": 1.0,
+      "safety_compliance": 0.0,
+      "min_clearance": -2.474074803724889,
+      "completion_time": 27.0,
+      "travel_distance": 39.81221918658332,
+      "avg_compute_ms": 0.07754499610099529,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.0625,
+      "collision_rate": 0.9375,
+      "safety_compliance": 0.0625,
+      "min_clearance": -2.0775746248671703,
+      "completion_time": 12.15,
+      "travel_distance": 39.71355154290821,
+      "avg_compute_ms": 0.0748227738464872,
+      "active_agents": 16.0
+    },
+    {
+      "success_rate": 0.0,
+      "collision_rate": 1.0,
+      "safety_compliance": 0.0625,
+      "min_clearance": -1.7326455103037526,
+      "completion_time": 27.0,
+      "travel_distance": 39.91337338817464,
+      "avg_compute_ms": 0.07595499563548301,
+      "active_agents": 16.0
+    }
+  ]
+}
