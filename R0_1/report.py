@@ -583,8 +583,8 @@ def result_text():
         "scaleresults": (
             rf"Across the ten-controller fleet-size comparison in Fig.~\ref{{fig:scaleopen}}(a), CROS-MPC retained {rate(large)}\% SR at $N=20$. "
             rf"Panel (b) distinguishes collision flags from unfinished unflagged tasks, with {count_20_flags:.1f}\% flagged for {benchmark}. "
-            rf"On the evaluated desktop GPU, Table~\ref{{tab:scale}} gives a 20-vehicle P99 update of {large_timing[2]:.1f}~ms and maximum {large_timing[3]:.1f}~ms. "
-            r"Both remained below the 150~ms controller interval, while embedded execution and end-to-end timing require separate validation."),
+            rf"On the evaluated desktop GPU, Table~\ref{{tab:scale}} gives a 20-vehicle P99 fleet-update latency of {large_timing[2]:.1f}~ms and maximum {large_timing[3]:.1f}~ms. "
+            r"Both remained below the 150~ms sampling period, while embedded execution and end-to-end timing require separate validation."),
         "densityresults": (
             rf"The instrumented repeat reached maximum sensed degree {degree.max()}, allowing latency to be compared across observed neighborhood loads. "
             rf"P99 fleet-update latency was {np.percentile(sparse,99):.1f}~ms over {len(sparse):,} updates with degree at most four, "
@@ -602,7 +602,7 @@ def result_text():
             r"Over pad compares $\|p_j(k+\ell)-\hat p_j^\ell\|$ with the issuing planner's padding $m_{ij}-r_i-r_j$ over valid directed predictions. "
             r"Validity requires a recorded future state and active predicted neighbor; each horizon's percentage divides strict exceedances, excluding equality, by its full tested count. "
             rf"None of {sum(len(e) for e,_,_ in audit_all):,} audited predictions exceeded the analytical bound, "
-            r"although longer-horizon padding exceedances confirm that the objective margin alone does not certify a complete rollout."),
+            r"although longer-horizon padding exceedances confirm that the objective margin alone does not guarantee separation along the entire predicted trajectory."),
         "ablationresults": (
             rf"In Table~\ref{{tab:ablation}}, CROS-MPC attained nominal MC of {ablation_mean(CORE[0],'nominal','min_clearance'):.2f}~m, "
             rf"exceeding {ablation_mean('No preview','nominal','min_clearance'):.2f}~m without lateral preview, while both retained 100.0\% SR. "
