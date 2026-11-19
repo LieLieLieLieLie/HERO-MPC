@@ -1,0 +1,9 @@
+{
+  "RVC-NMPC": 2.0,
+  "GCBF+": 2.0,
+  "MGR": 0.5,
+  "VO-CBF": 0.5,
+  "RA-CVaR": 0.5,
+  "C2U-MPPI": 1.0,
+  "UA-MPPI": 1.0
+}

@@ -1,10 +1,5 @@
-__pycache__/
+**/results/
+**/__pycache__/
 *.py[cod]
-*.pyo
-.Python
 .venv/
-venv/
-env/
-.idea/
-.vscode/
-*.log
+.env

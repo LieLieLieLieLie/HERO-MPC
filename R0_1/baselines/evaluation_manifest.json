@@ -1,0 +1,341 @@
+{
+  "hardware": {
+    "cpu": "Intel Core i7-13700KF",
+    "gpu": "NVIDIA GeForce RTX 4080, 16 GiB",
+    "nvidia_driver": "560.94",
+    "windows_driver": "32.0.15.6094",
+    "cuda_driver_api": "12.6"
+  },
+  "runtimes": {
+    "planar": {
+      "executable": "D:\\anaconda3\\envs\\pytorch2.0.0_py3.9\\python.exe",
+      "numpy": "1.24.3",
+      "scipy": "1.13.1",
+      "torch": "2.0.0+cu118",
+      "warp-lang": "1.11.0",
+      "warp_device": "cuda:0",
+      "torch_cuda": "11.8",
+      "torch_gpu": "NVIDIA GeForce RTX 4080",
+      "python_version": "3.9.16",
+      "warp_cuda_toolkit": "12.9"
+    },
+    "warehouse": {
+      "executable": "E:\\MuJoCo\\runtime\\Scripts\\python.exe",
+      "numpy": "2.5.1",
+      "scipy": "1.18.0",
+      "warp-lang": "1.14.0",
+      "mujoco": "3.11.0",
+      "mujoco-warp": "3.11.0",
+      "warp_device": "cuda:0",
+      "cuda_driver": [
+        12,
+        6
+      ],
+      "cuda_toolkit": [
+        12,
+        9
+      ],
+      "python_version": "3.12.14",
+      "warp_cuda_toolkit": "12.9"
+    }
+  },
+  "development_layouts": [
+    [
+      211,
+      "nominal"
+    ],
+    [
+      307,
+      "nominal"
+    ],
+    [
+      419,
+      "combined"
+    ],
+    [
+      503,
+      "combined"
+    ]
+  ],
+  "factor_grid": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "selection_order": [
+    "minimize mean collision-flag rate",
+    "maximize completion",
+    "minimize squared control effort"
+  ],
+  "selected_factors": {
+    "RVC-NMPC": 2.0,
+    "GCBF+": 2.0,
+    "MGR": 0.5,
+    "VO-CBF": 0.5,
+    "RA-CVaR": 0.5,
+    "C2U-MPPI": 1.0,
+    "UA-MPPI": 1.0
+  },
+  "untrained_discrete_rules": [
+    "Multi-Prio",
+    "HO-MPC"
+  ],
+  "gcbfplus": {
+    "training": "released DoubleIntegrator checkpoint; frozen; no heterogeneous-fleet retraining or fine-tuning",
+    "source_commit": "fb449907bdbf981aa10f0edfecca02663ddc8037",
+    "sha256": "a1d287928400f637127deba14930da1664ff92aede1e322705817690cfe479a5",
+    "parameters": 366467,
+    "layers": "one graph-attention layer; 3 node features, 4 edge features; 256-wide message/update MLPs, 128 features/attention; 256-wide policy head and two tanh outputs",
+    "preprocessing": "relative positions normalized by 0.1/(r_i+r_j); velocities multiply this scale by five; goal edges use 0.05/r_i with clipping; physical acceleration projection follows residual/LQR combination",
+    "retraining": "none",
+    "conversion_validation_max_abs_error": 5.960464477539062e-07
+  },
+  "custom_qp": {
+    "method": "enumeration of interior reference, boundary projections, and pairwise intersections",
+    "feasibility_tolerance": 3e-07,
+    "intersection_determinant_threshold": 1e-09,
+    "iterative_limit": null,
+    "vo_slack_max_updates": 4,
+    "hierarchy_tolerance": 1e-07
+  },
+  "mppi": {
+    "horizon": 16,
+    "control_samples": 96,
+    "state_sigma_points": 9,
+    "temperature": 4.0,
+    "acceleration_noise_scale": 0.65,
+    "noise_filter_previous_weight": 0.7,
+    "chance_parameter": 0.99
+  },
+  "timing": {
+    "includes": [
+      "graph construction",
+      "host controller work",
+      "CUDA synchronization",
+      "host-device transfers"
+    ],
+    "excludes": [
+      "world integration",
+      "perception",
+      "networking"
+    ],
+    "scope": "controller fleet update on evaluated desktop platform"
+  },
+  "warehouse_waiting": {
+    "ownership": "CROS-MPC and sampled-MPC component variants only",
+    "movement_window_samples": 6,
+    "displacement_threshold_m": 0.25,
+    "minimum_wait_s": 2.4,
+    "risk_multiplier": 0.25,
+    "screens": "unchanged",
+    "ablation": "No waiting",
+    "evaluation_seeds": [
+      2503,
+      2510,
+      2517,
+      2526,
+      2529,
+      2538,
+      2553,
+      2562
+    ]
+  },
+  "retained_identifiers": {
+    "HERO-MPC": "CROS-MPC",
+    "Fixed tube": "Fixed objective padding"
+  },
+  "manuscript_title": "CROS-MPC: Capability-Aware Right-of-Way and Delay-Aware One-Step Separation for Industrial Robot Fleets",
+  "algorithm_full_name": "Capability-Aware Right-of-Way and One-Step Separation Model Predictive Control",
+  "baseline_adaptations": [
+    {
+      "name": "RVC-NMPC",
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters",
+      "key": "kratky2026rvc",
+      "doi": "10.1109/LRA.2026.3737070",
+      "title": "RVC-NMPC: Nonlinear Model Predictive Control With Reciprocal Velocity Constraints for Mutual Collision Avoidance in Agile UAV Flight",
+      "authors": "Kratky, Vit and Penicka, Robert and Gupta, Parakh M. and Prochazka, Ondrej and Saska, Martin",
+      "url": "https://arxiv.org/abs/2512.08574",
+      "equations": "(13), (19), (21)--(24)",
+      "implementation": "reciprocal_mpc",
+      "adaptation": "Planar double-integrator model and 68 target-velocity candidates; reciprocal planes retain their time-validity masks and quadratic slack cost."
+    },
+    {
+      "name": "Multi-Prio",
+      "year": 2026,
+      "venue": "Journal of Artificial Intelligence Research",
+      "key": "scheffe2026multiple",
+      "doi": "10.1613/jair.1.20870",
+      "title": "Simultaneous Computation With Multiple Prioritizations in Multi-Agent Motion Planning",
+      "authors": "Scheffe, Patrick and Kahle, Julius and Alrifaee, Bassam",
+      "url": "https://arxiv.org/abs/2501.10781",
+      "equations": "Multiple-prioritization planning and shared candidate evaluation",
+      "implementation": "multiple_priorities",
+      "adaptation": "Three distinct priority orders (ID, reverse ID, speed), evaluated with the common 16-step planar candidate rollout; minimum joint cost selects the executable set."
+    },
+    {
+      "name": "GCBF+",
+      "year": 2025,
+      "venue": "IEEE Transactions on Robotics",
+      "key": "zhang2025gcbf",
+      "doi": "10.1109/TRO.2025.3530348",
+      "title": "GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multiagent Control",
+      "authors": "Zhang, Songyuan and So, Oswin and Garg, Kunal and Fan, Chuchu",
+      "url": "https://mit-realm.github.io/gcbfplus/",
+      "equations": "Released DoubleIntegrator actor, residual correction and LQR reference",
+      "implementation": "GraphBarrierPolicy",
+      "adaptation": "Official 1000-step pretrained actor, radius-normalized relative features, and common physical input limits. PyTorch CUDA inference uses the retained checkpoint conversion, checked against JAX tensor operations.",
+      "source_commit": "fb449907bdbf981aa10f0edfecca02663ddc8037"
+    },
+    {
+      "name": "HO-MPC",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters",
+      "key": "debenedittis2025hierarchy",
+      "doi": "10.1109/LRA.2025.3559843",
+      "title": "Managing Conflicting Tasks in Heterogeneous Multi-Robot Systems Through Hierarchical Optimization",
+      "authors": "De Benedittis, Davide and Garabini, Manolo and Pallottino, Lucia",
+      "url": "https://ddebenedittis.github.io/managing_conflicting_tasks_website/",
+      "equations": "Lexicographic collision-avoidance and goal-tracking objectives",
+      "implementation": "hierarchical_mpc",
+      "adaptation": "Finite-lattice realization of the collision-first task hierarchy, with the same planar model, candidate rollout and actuator limits as other sampled predictive controllers."
+    },
+    {
+      "name": "MGR",
+      "year": 2025,
+      "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "key": "lee2025mgr",
+      "doi": "10.1109/IROS60139.2025.11245826",
+      "title": "Merry-Go-Round: Safe Control of Decentralized Multi-Robot Systems With Deadlock Prevention",
+      "authors": "Lee, Wonjong and Sim, Joonyeol and Kim, Joonkyung and Jo, Siwon and Luo, Wenhao and Nam, Changjoo",
+      "url": "https://arxiv.org/abs/2503.05848",
+      "equations": "Algorithm 1, (11)--(13)",
+      "implementation": "roundabout; barrier_qp",
+      "adaptation": "Roundabout center exchange and tangential/radial reference applied through acceleration-limited double-integrator tracking and a stopping-distance CBF-QP."
+    },
+    {
+      "name": "VO-CBF",
+      "year": 2025,
+      "venue": "IEEE International Conference on Robotics and Automation",
+      "key": "roncero2025vocbf",
+      "doi": "10.1109/ICRA55743.2025.11127277",
+      "title": "Multi-Agent Obstacle Avoidance Using Velocity Obstacles and Control Barrier Functions",
+      "authors": "Sanchez Roncero, Alejandro and Cabral Muchacho, Rafael I. and Ogren, Petter",
+      "url": "https://arxiv.org/abs/2409.10117",
+      "equations": "(16)--(31)",
+      "implementation": "barrier_qp; stopping_barriers",
+      "adaptation": "Two-dimensional stopping CBF with a soft VO derivative inequality; slack eliminated into a squared-hinge objective; physical input ball represented by an inscribed 16-sided polygon."
+    },
+    {
+      "name": "RA-CVaR",
+      "year": 2025,
+      "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "key": "wang2025cvar",
+      "doi": "10.1109/IROS60139.2025.11246134",
+      "title": "Safe Navigation in Uncertain Crowded Environments Using Risk Adaptive CVaR Barrier Functions",
+      "authors": "Wang, Xinyi and Kim, Taekyung and Hoxha, Bardh and Fainekos, Georgios and Panagou, Dimitra",
+      "url": "https://arxiv.org/abs/2504.06513",
+      "equations": "(14), (19), (23)",
+      "implementation": "risk_cvar",
+      "adaptation": "Dynamic-zone barrier evaluated over 32 angular uncertainty samples and common velocity candidates; select the smallest feasible tail fraction from 1/32, 1/16, 1/8 and 1/4."
+    },
+    {
+      "name": "C2U-MPPI",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters",
+      "key": "mohamed2025c2u",
+      "doi": "10.1109/LRA.2025.3576071",
+      "title": "Chance-Constrained Sampling-Based MPC for Collision Avoidance in Uncertain Dynamic Environments",
+      "authors": "Mohamed, Ihab S. and Ali, Mahmoud and Liu, Lantao",
+      "url": "https://arxiv.org/abs/2501.08520",
+      "equations": "(6)--(7), uncertainty propagation and chance constraints",
+      "implementation": "path_integral",
+      "adaptation": "96 temporally correlated acceleration sequences, nine-point state quadrature, radial Gaussian 99% clearance tightening, exponential control averaging and warm starting on the shared planar model."
+    },
+    {
+      "name": "UA-MPPI",
+      "year": 2025,
+      "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "key": "dergachev2025ua",
+      "doi": "10.1109/IROS60139.2025.11246543",
+      "title": "Decentralized Uncertainty-Aware Multi-Agent Collision Avoidance With Model Predictive Path Integral",
+      "authors": "Dergachev, Stepan and Yakovlev, Konstantin",
+      "url": "https://arxiv.org/abs/2507.20293",
+      "equations": "(15)--(21)",
+      "implementation": "path_integral; reciprocal_planes",
+      "adaptation": "ORCA halfplanes constrain the mean and an isotropic member of the Gaussian covariance family; 99% one-sided probability bound, 96 control samples and common planar dynamics."
+    }
+  ],
+  "shared_protocol": {
+    "dt_s": 0.15,
+    "horizon": 16,
+    "planar_collision_flag": "sampled pairwise clearance <= 0.05 m",
+    "executed_first_screen": "strictly greater than footprint sum + 0.05 m + own bound + neighbor bound",
+    "observation": "current active sensed graph; timestamped neighbor packets; actual age cycles by sender and sample",
+    "physical_limits": "per-class radius, maximum speed, maximum acceleration and braking from config.py/study.py",
+    "calibration_trials_per_tuned_method": 12,
+    "holdout_layouts": 16
+  },
+  "warehouse_objective": {
+    "cros_rack_weight_per_m": 250,
+    "cros_rack_padding_m": 0.6,
+    "cros_rack_aggregation": "sum over four rack rectangles at all sixteen rollout steps",
+    "cros_lane_weight_per_m": 85,
+    "lane_threshold_m": 0.8,
+    "lane_reference": "outbound goal lateral coordinate: y for east/west, x for north/south",
+    "lateral_multiplier": 0.25,
+    "planar_lateral_multiplier": 1.0,
+    "padding_multiplier": 0.25,
+    "rack_preview_steps": 8,
+    "rack_preview_minimum_m": 0.12,
+    "rack_cost_shared_minimum_adapters": [
+      "RVC-NMPC",
+      "Multi-Prio",
+      "HO-MPC"
+    ],
+    "other_baseline_rack_objective": "no shared extra rack objective added",
+    "shared_task_wrapper": [
+      "rack-aware aisle waypoint",
+      "forward-speed/heading tracker",
+      "actuation/contact model",
+      "observation schedule",
+      "goal and contact criteria"
+    ],
+    "ablations": [
+      "No rack cost",
+      "No lane cost",
+      "No waiting"
+    ]
+  },
+  "warehouse_metrics": {
+    "denominator": "eight vehicles per layout; means over eight matched layouts",
+    "V-contact": "fraction of vehicles ever touching another vehicle (contact distance <= 0)",
+    "R-contact": "fraction of vehicles ever touching a rack footprint (contact distance <= 0)",
+    "overlap": "same vehicle can contribute to both contact categories",
+    "MC": "minimum pairwise vehicle clearance over pairs and every contact integration substep, then mean over layouts",
+    "RC": "minimum signed rack clearance over vehicles/racks and every integration substep, then mean over layouts",
+    "SR": "fraction reaching goal within 45 s with neither V-contact nor R-contact; parked vehicles remain obstacles",
+    "perimeter_wall": "none; static collision geometry consists of four rack rectangles"
+  },
+  "recovery_rate": {
+    "per_layout": "100 * recovery invocations / individual active-vehicle plans",
+    "table_rates": "mean of sixteen per-layout rates",
+    "audit_counts": "pooled invocations and plans; screened/unscreened determined from actually selected candidate",
+    "unscreened_outcome_population": "distinct (fleet,condition,seed,vehicle) instances; next-sample clearance uses actual collision-evaluated participant mask",
+    "instrumented_timings": "excluded from manuscript timing claims"
+  },
+  "delivery": {
+    "archive": "Reproducibility.zip",
+    "location": "companion archive in CROS-MPC project root",
+    "public_upload_performed": false,
+    "contents": [
+      "active code",
+      "runtime and baseline manifest",
+      "checkpoint conversion and license",
+      "holdout/calibration records",
+      "final audits",
+      "warehouse scenes and matched trajectories",
+      "paper sources and PDF figures"
+    ]
+  }
+}
